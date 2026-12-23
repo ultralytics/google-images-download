@@ -1,7 +1,5 @@
 # AGENTS.md
 
-This file provides guidance to AI coding agents (Claude Code, etc.) when working with code in this repository. CLAUDE.md is a symlink to this file.
-
 ## Core Principles (CRITICAL)
 
 **Less is more. The simplest solution is the best solution.** The action hierarchy for every change: **Delete > Replace > Add**.
@@ -29,7 +27,7 @@ After opening a PR:
 ## Commands
 
 ```bash
-# Install runtime + test deps (mirrors ci.yml; CI adds --system and an unused `ultralytics` install)
+# Install runtime + test deps (mirrors ci.yml; CI adds an unused `ultralytics` install)
 uv pip install -r requirements.txt pytest
 
 # Compile-check every file, exactly as CI does
@@ -52,7 +50,7 @@ ruff format . && ruff check --fix .
 
 Three independent top-level scripts, none installable as a package; each is run directly with `python <script>.py`.
 
-- `bing_scraper.py` — the primary scraper, a Bing-adapted fork of hardikvasa/google-images-download (the `googleimagesdownload` class keeps the original name). `user_input()` parses argparse flags (or a `--config_file` JSON of `Records`), `main()` loops records, and `download()` → `download_executor()` → `download_image()` does the work. Searches of `--limit` ≤ 100 scrape the results HTML via `download_page()`; above 100 they call `download_extended_page()`, which lazily imports Selenium and drives Chrome (optional `--chromedriver` path). Note `download()` special-cases `__name__ == "__main__"` to also print encoded paths.
+- `bing_scraper.py` — the primary scraper, a Bing-adapted fork of hardikvasa/google-images-download (the `googleimagesdownload` class keeps the original name). `user_input()` parses argparse flags (or a `--config_file` JSON of `Records`), `main()` loops records, and `download()` → `download_executor()` → `download_image()` does the work. Searches of `--limit` ≤ 100 scrape the results HTML via `download_page()`; above 100 they call `download_extended_page()`, which lazily imports Selenium and drives Chrome (optional `--chromedriver` path). Note `download()` special-cases `__name__ == "__main__"` to skip `config_file` records, which `user_input()` has already expanded.
 - `beautiful_scraper.py` — standalone Baidu/Bing scraping and folder-organizing helpers (`requests` + BeautifulSoup).
 - `clean_images.py` — standalone pass over `images/**` that removes gif/svg and corrupt files and downsizes large ones with scikit-image.
 
