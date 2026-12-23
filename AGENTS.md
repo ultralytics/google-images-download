@@ -50,7 +50,7 @@ ruff format . && ruff check --fix .
 
 Three independent top-level scripts, none installable as a package; each is run directly with `python <script>.py`.
 
-- `bing_scraper.py` — the primary scraper, a Bing-adapted fork of hardikvasa/google-images-download (the `googleimagesdownload` class keeps the original name). `user_input()` parses argparse flags (or a `--config_file` JSON of `Records`), `main()` loops records, and `download()` → `download_executor()` → `download_image()` does the work. Searches of `--limit` ≤ 100 scrape the results HTML via `download_page()`; above 100 they call `download_extended_page()`, which lazily imports Selenium and drives Chrome (optional `--chromedriver` path). Note `download()` special-cases `__name__ == "__main__"` to skip `config_file` records, which `user_input()` has already expanded.
+- `bing_scraper.py` — the primary scraper, a Bing-adapted fork of hardikvasa/google-images-download (the `googleimagesdownload` class keeps the original name). `user_input()` parses argparse flags (or a `--config_file` JSON of `Records`), `main()` loops records, and `download()` → `download_executor()` → `download_image()` does the work. Searches of `--limit` ≤ 100 scrape the results HTML via `download_page()`; above 100 they call `download_extended_page()`, which lazily imports Selenium and drives Chrome (optional `--chromedriver` path). Note `download()` special-cases `__name__ == "__main__"` so it does not expand `config_file` again; `user_input()` has already done that.
 - `beautiful_scraper.py` — standalone Baidu/Bing scraping and folder-organizing helpers (`requests` + BeautifulSoup).
 - `clean_images.py` — standalone pass over `images/**` that removes gif/svg and corrupt files and downsizes large ones with scikit-image.
 
